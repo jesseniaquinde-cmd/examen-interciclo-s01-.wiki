@@ -59,16 +59,19 @@ sudo firewall-cmd --get-active-zones
 
 ### Evidencias Funcionales
 1. **Identificación en prompt y registros del sistema:** La ejecución de `hostnamectl` confirmó el *Static hostname* como `srv-jesseniaquinde`, y la consulta `sudo journalctl -n 5` evidenció la escritura del mensaje de prueba etiquetado bajo dicho nombre de host.
+<img width="1000" height="547" alt="download" src="https://github.com/user-attachments/assets/f51daddb-1c51-449d-91dc-d481b39a7c27" />
 
-[Arrastra aquí tu captura de hostnamectl y journalctl]
+
 
 2. **Conectividad IPv4 y salida a Internet:** El comando `ip -4 addr show enp0s3` mostró la interfaz en estado `UP` con dirección `10.0.2.15/24`, mientras que `ping -c 10 google.com` completó el envío y recepción de los 10 paquetes con `0% packet loss`.
+<img width="1000" height="151" alt="download" src="https://github.com/user-attachments/assets/b2e94ada-5355-4381-ad8a-f2ae6a346a92" />
 
-[Arrastra aquí tu captura de ip addr y ping -c 10]
+
 
 3. **Integridad de respaldos:** El listado `sudo ls -lh /root/backups_interciclo/` confirmó el almacenamiento seguro de los archivos `.bak` con sus marcas de tiempo correspondientes.
+<img width="1000" height="163" alt="download" src="https://github.com/user-attachments/assets/83eee392-8539-411a-9afc-d2ff7d234b24" />
 
-[Arrastra aquí tu captura de ls -lh /root/backups_interciclo]
+
 
 ### Troubleshooting (Incidente y Solución)
 * **Incidente 1 — Interfaz secundaria desconectada tras añadir adaptador Host-Only:** Al incorporar el segundo adaptador de red en VirtualBox para habilitar comunicación directa con Windows, la interfaz `enp0s8` aparecía sin dirección IPv4 asignada al consultar `ip -4 a`.
