@@ -14,6 +14,8 @@ El servidor DNS implementa la resolución autoritativa de nombres de dominio par
 
 ## 02 Despliegue y Configuración
 
+<img width="1000" height="530" alt="download" src="https://github.com/user-attachments/assets/03c6f9f3-99e0-4c42-a3e9-30962c1ea271" />
+
 Se instalaron los paquetes del servidor BIND y sus herramientas de diagnóstico (`dig` y `nslookup`), realizando inmediatamente el respaldo preventivo de `/etc/named.conf`:
 
 ```bash
@@ -89,12 +91,14 @@ sudo semanage port -l | grep dns_port_t
 ### Evidencias Funcionales
 1. **Validación sintáctica e interna en el servidor (`dig` y `nslookup`):** `named-checkzone` retornó `OK`, `systemctl is-active named` devolvió `active`, y las consultas `dig` y `nslookup` respondieron con estado `NOERROR` entregando `ns1.jesseniaquinde.lab.` y las direcciones configuradas.
 
-[Arrastra aquí tu captura de named-checkconf, dig y nslookup en CentOS]
+<img width="1000" height="625" alt="download" src="https://github.com/user-attachments/assets/bfd79d54-8f50-4ea7-b29f-7c1fd54cae41" />
+
 
 2. **Resolución desde la máquina hospedadora (Windows):** Desde la consola CMD de Windows se ejecutó `nslookup web.jesseniaquinde.lab 192.168.56.101`, `nslookup ssh.jesseniaquinde.lab 192.168.56.101` y `nslookup admin.jesseniaquinde.lab 192.168.56.101`, obteniendo en todos los casos la resolución exacta hacia `192.168.56.101`.
+<img width="872" height="652" alt="download" src="https://github.com/user-attachments/assets/7b4dea53-3993-4401-a1fd-efd9b90a5f52" />
 
-[Arrastra aquí tu captura de nslookup desde el CMD de Windows]
 
 ### Troubleshooting (Incidente y Solución)
 * **Incidente encontrado:** Durante la configuración inicial de `/etc/named.conf` se generó una definición duplicada de la zona `jesseniaquinde.lab` y, posteriormente, al probar `nslookup` desde Windows a través de reenvío de puertos NAT en puerto `5353`, el cliente reportaba *No response from server* debido a limitaciones de traducción UDP en modo NAT.
 * **Solución aplicada:** Se reconstruyó `/etc/named.conf` de forma limpia validando con `named-checkconf` sin errores, y se enlazó el servicio DNS a la interfaz Host-Only (`192.168.56.101`), permitiendo consultas directas por el puerto estándar `53` desde Windows.
+<img width="1000" height="548" alt="download" src="https://github.com/user-attachments/assets/27d18ffb-cdb5-4149-b040-9cd8aa22f634" />
