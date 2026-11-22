@@ -54,12 +54,13 @@ sudo semanage port -l | grep http_port_t
 
 ### Evidencias Funcionales
 1. **Verificación de estado del servicio:** `sudo systemctl status httpd` confirmó el servicio como `active (running)` y `enabled`.
+<img width="1000" height="327" alt="download" src="https://github.com/user-attachments/assets/6d4b7142-9a2f-4580-9998-88bd1372f6c3" />
 
-[Arrastra aquí tu captura de systemctl status httpd]
 
 2. **Acceso web mediante resolución DNS desde Windows:** Configurando `192.168.56.101` como servidor DNS preferido en el adaptador de red de Windows y accediendo desde el navegador a `http://jesseniaquinde.lab`, se visualizó correctamente la página oficial de prueba de Apache/CentOS junto con el logo institucional de **UCUENCATEC** y el encabezado con el nombre de la estudiante (`Jessenia Quinde`) y el servidor (`srv-jesseniaquinde`).
 
-[Arrastra aquí tu captura del navegador en Windows abriendo http://jesseniaquinde.lab]
+
+<img width="1000" height="501" alt="download" src="https://github.com/user-attachments/assets/6cc9393a-f9cb-498b-b135-5840b6240beb" />
 
 ### Troubleshooting (Incidente y Solución)
 * **Incidente encontrado:** Tras actualizar el registro `A` de `web.jesseniaquinde.lab` en el servidor DNS de `10.0.2.15` a `192.168.56.101`, el navegador de Windows arrojaba el error `ERR_CONNECTION_TIMED_OUT` debido a que el cliente mantenía almacenada en caché la dirección IP anterior.
