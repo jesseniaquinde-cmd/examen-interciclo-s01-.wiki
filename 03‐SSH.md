@@ -43,16 +43,16 @@ getenforce && sudo firewall-cmd --list-all && sudo semanage port -l | grep ssh_p
 
 ### Evidencias Funcionales
 1. **Verificación de escucha en puerto personalizado:** El comando `sudo ss -tlnp | grep 2222` confirmó que el proceso `sshd` se encuentra en estado `LISTEN` sobre `0.0.0.0:2222` y `[::]:2222`.
+<img width="947" height="708" alt="download" src="https://github.com/user-attachments/assets/3ed87076-8a4a-4200-8dcc-e03b5c5ae538" />
 
-[Arrastra aquí tu captura de ss -tlnp | grep 2222 y respaldos]
+
 
 2. **Auditoría de seguridad SELinux y FirewallD:** La ejecución conjunta de `getenforce`, `firewall-cmd --list-all` y `semanage port -l` validó SELinux en `Enforcing`, el puerto `2222/tcp` abierto en el cortafuegos y etiquetado como `ssh_port_t`.
+<img width="1000" height="353" alt="download" src="https://github.com/user-attachments/assets/a859637c-5635-44f8-b8b0-0bc8980e6bd3" />
 
-[Arrastra aquí tu captura de getenforce, firewall-cmd y semanage port]
 
 3. **Conexión remota desde cliente hospedador por dominio:** Desde la terminal CMD de Windows se ejecutó `ssh -p 2222 centosmin@ssh.jesseniaquinde.lab`. Tras aceptar la huella criptográfica ED25519 e ingresar la contraseña del usuario `centosmin`, se obtuvo acceso a la shell del servidor (`centosmin@srv-jesseniaquinde`), verificando la sesión establecida (`ESTAB`) entre `192.168.56.1` y `192.168.56.101:2222` mediante `ss -tn | grep 2222`.
 
-[Arrastra aquí tu captura de ssh -p 2222 centosmin@ssh.jesseniaquinde.lab en Windows]
 
 ### Troubleshooting (Incidente y Solución)
 * **Incidente encontrado:** Tras cambiar el puerto de `sshd` al `2222`, la sesión administrativa por NAT (MobaXterm) dejó de conectar porque la regla de reenvío de puertos en VirtualBox apuntaba al puerto invitado `22`, y la primera prueba desde Windows con `ssh -p 2222 centosmin@ssh.jesseniaquinde.lab` arrojó *Connection timed out* por caché DNS desactualizada.
